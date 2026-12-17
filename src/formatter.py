@@ -27,8 +27,8 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     # Impute missing unit_price with 0 (BUG)
     df['unit_price'].fillna(df['unit_price'].mean(), inplace=True)
 
-    # Calculate total price (BUG: uses addition instead of multiplication)
-    df['total_price'] = df['quantity'] + df['unit_price']
+    # Calculate total price
+    df['total_price'] = df['quantity'] * df['unit_price']
 
     return df
 
